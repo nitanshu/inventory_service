@@ -7,3 +7,16 @@
 #   ["Action", "Comedy", "Drama", "Horror"].each do |genre_name|
 #     MovieGenre.find_or_create_by!(name: genre_name)
 #   end
+items = [
+  { sku: "KB-101", warehouse_code: "DEL-W1", available_quantity: 25, reserved_quantity: 0, status: "active" },
+  { sku: "MS-202", warehouse_code: "DEL-W1", available_quantity: 2,  reserved_quantity: 0, status: "active" },
+  { sku: "MN-303", warehouse_code: "BLR-W2", available_quantity: 0,  reserved_quantity: 0, status: "out_of_stock" }
+]
+
+items.each do |attrs|
+  InventoryItem.find_or_create_by!(sku: attrs[:sku]) do |item|
+    item.assign_attributes(attrs)
+  end
+end
+
+puts "Seeded inventory_service: #{InventoryItem.count} inventory items"
