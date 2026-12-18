@@ -1,0 +1,2 @@
+class InventoryReservation < ApplicationRecord
+end

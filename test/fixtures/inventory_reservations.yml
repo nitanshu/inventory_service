@@ -1,0 +1,15 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  order_number: MyString
+  sku: MyString
+  quantity: 1
+  status: MyString
+  expires_at: 2026-12-18 14:18:21
+
+two:
+  order_number: MyString
+  sku: MyString
+  quantity: 1
+  status: MyString
+  expires_at: 2026-12-18 14:18:21
