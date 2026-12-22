@@ -8,8 +8,8 @@ class OrdersConsumer < ApplicationConsumer
 
       items = Array(payload["items"]).map do |item|
         {
-          sku: item["sku"] || item[:sku],
-          quantity: (item["quantity"] || item[:quantity]).to_i
+          sku: item["sku"],
+          quantity: item["quantity"].to_i
         }
       end
 
@@ -18,12 +18,12 @@ class OrdersConsumer < ApplicationConsumer
         items: items
       )
 
-      event_type = reserved ? "inventory.reserved" : "inventory.out_of_stock"
-      InventoryEventsProducer.publish(event_type: event_type, order_payload: payload)
-
-      Rails.logger.info(
-        "[inventory_service OrdersConsumer] order=#{payload['order_number']} result=#{event_type}"
-      )
+      if reserved
+        InventoryEventsProducer.publish_inventory_reserved(payload)
+        Rails.logger.info("[inventory_service] #{payload['order_number']} reserved -> emitted inventory.reserved")
+      else
+        Rails.logger.warn("[inventory_service] #{payload['order_number']} reservation returned false; skipping")
+      end
     end
   end
 end

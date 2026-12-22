@@ -3,9 +3,9 @@ require "json"
 class InventoryEventsProducer
   TOPIC = "inventory"
 
-  def self.publish(event_type:, order_payload:)
+  def self.publish_inventory_reserved(order_payload)
     payload = {
-      event_type: event_type,
+      event_type: "inventory.reserved",
       order_number: order_payload["order_number"],
       customer_id: order_payload["customer_id"],
       customer_email: order_payload["customer_email"],
