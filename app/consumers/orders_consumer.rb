@@ -22,7 +22,8 @@ class OrdersConsumer < ApplicationConsumer
         InventoryEventsProducer.publish_inventory_reserved(payload)
         Rails.logger.info("[inventory_service] #{payload['order_number']} reserved -> emitted inventory.reserved")
       else
-        Rails.logger.warn("[inventory_service] #{payload['order_number']} reservation returned false; skipping")
+        InventoryEventsProducer.publish_inventory_out_of_stock(payload)
+        Rails.logger.info("[inventory_service] #{payload['order_number']} out_of_stock -> emitted inventory.out_of_stock")
       end
     end
   end
