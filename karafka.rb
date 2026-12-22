@@ -1,0 +1,31 @@
+# frozen_string_literal: true
+
+class KarafkaApp < Karafka::App
+  setup do |config|
+    config.kafka = { "bootstrap.servers": ENV.fetch("KAFKA_BROKERS", "localhost:9092") }
+    config.client_id = ENV.fetch("KAFKA_CLIENT_ID", "inventory_service")
+    config.group_id = "inventory_service_consumer"
+    config.consumer_persistence = !Rails.env.development?
+  end
+
+  Karafka.monitor.subscribe(
+    Karafka::Instrumentation::LoggerListener.new(
+      log_polling: true
+    )
+  )
+
+  Karafka.producer.monitor.subscribe(
+    WaterDrop::Instrumentation::LoggerListener.new(
+      Karafka.logger,
+      log_messages: false
+    )
+  )
+
+  routes.draw do
+    consumer_group :inventory_service_orders_group do
+      topic :orders do
+        consumer OrdersConsumer
+      end
+    end
+  end
+end

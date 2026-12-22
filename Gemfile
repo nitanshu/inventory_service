@@ -54,3 +54,5 @@ gem "dotenv", "~> 3.2", groups: [ :development, :test ]
 gem "rack-cors", "~> 3.0"
 
 gem "rspec-rails", "~> 8.1", groups: [ :development, :test ]
+
+gem "karafka", ">= 2.6.0"
